@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeVault — Elevate Your Chat Game | Premium iMessage Stickers</title>
+  <meta name="description" content="VibeVault is the ultimate iMessage sticker app. Express yourself with premium sticker packs like Cyber Y2K and Unhinged Moods. Download now on the App Store." />
+  <meta name="keywords" content="iMessage stickers, sticker app, iOS stickers, Cyber Y2K, Unhinged Moods, VibeVault" />
+  <meta name="author" content="VibeVault Studio" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="VibeVault — Elevate Your Chat Game" />
+  <meta property="og:description" content="Premium iMessage sticker packs. Express yourself like never before." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vault: {
+              950: '#09090f',
+              900: '#0d0d17',
+              800: '#12121f',
+              700: '#1a1a2e',
+              600: '#22223a',
+            },
+            neon: {
+              purple: '#a855f7',
+              blue: '#06b6d4',
+              pink: '#ec4899',
+            },
+          },
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* === BASE === */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #09090f;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; }
+
+    /* === SCROLLBAR === */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #09090f; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #a855f7, #06b6d4); border-radius: 3px; }
+
+    /* === NEON GLOW UTILITIES === */
+    .glow-purple { text-shadow: 0 0 20px rgba(168,85,247,0.5), 0 0 60px rgba(168,85,247,0.2); }
+    .glow-blue { text-shadow: 0 0 20px rgba(6,182,212,0.5), 0 0 60px rgba(6,182,212,0.2); }
+    .glow-box-purple { box-shadow: 0 0 30px rgba(168,85,247,0.15), 0 0 80px rgba(168,85,247,0.05); }
+    .glow-box-blue { box-shadow: 0 0 30px rgba(6,182,212,0.15), 0 0 80px rgba(6,182,212,0.05); }
+
+    /* === GLASSMORPHISM === */
+    .glass {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* === GRADIENT TEXT === */
+    .gradient-text {
+      background: linear-gradient(135deg, #a855f7 0%, #06b6d4 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gradient-text-alt {
+      background: linear-gradient(135deg, #06b6d4 0%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* === ANIMATED GRADIENT BORDER === */
+    .gradient-border {
+      position: relative;
+    }
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #a855f7, #06b6d4, #ec4899, #a855f7);
+      background-size: 300% 300%;
+      animation: borderMove 4s ease-in-out infinite;
+      z-index: -1;
+      opacity: 0.6;
+    }
+    @keyframes borderMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* === HERO BACKGROUND EFFECTS === */
+    .hero-bg {
+      position: relative;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 900px;
+      background: radial-gradient(circle, rgba(168,85,247,0.12) 0%, rgba(6,182,212,0.06) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* === FLOATING ANIMATION === */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotateY(-12deg) rotateX(5deg); }
+      50% { transform: translateY(-20px) rotateY(-12deg) rotateX(5deg); }
+    }
+    .float-anim { animation: float 6s ease-in-out infinite; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-slow { animation: floatSlow 5s ease-in-out infinite; }
+
+    /* === PULSE GLOW === */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(168,85,247,0.3), 0 0 60px rgba(168,85,247,0.1); }
+      50% { box-shadow: 0 0 30px rgba(168,85,247,0.5), 0 0 90px rgba(168,85,247,0.2); }
+    }
+    .pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+    /* === GRID BACKGROUND === */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(168,85,247,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168,85,247,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* === NOISE OVERLAY === */
+    .noise::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* === PHONE MOCKUP === */
+    .phone-mockup {
+      width: 280px;
+      height: 560px;
+      background: linear-gradient(145deg, #1a1a2e 0%, #0d0d17 100%);
+      border-radius: 40px;
+      border: 3px solid rgba(168,85,247,0.3);
+      box-shadow:
+        0 0 40px rgba(168,85,247,0.2),
+        0 0 80px rgba(6,182,212,0.1),
+        inset 0 0 30px rgba(0,0,0,0.5),
+        0 25px 60px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+    .phone-mockup::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 120px; height: 28px;
+      background: #09090f;
+      border-radius: 0 0 18px 18px;
+      z-index: 10;
+    }
+    .phone-mockup::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.03) 50%, transparent 60%);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .phone-screen {
+      position: absolute;
+      inset: 12px;
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 40px 12px 12px;
+      align-content: flex-start;
+      background: linear-gradient(180deg, #12121f 0%, #1a1a2e 100%);
+    }
+
+    /* === STICKER PLACEHOLDER === */
+    .sticker-thumb {
+      width: 72px; height: 72px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      transition: transform 0.3s ease;
+    }
+    .sticker-thumb:hover { transform: scale(1.15) rotate(-5deg); }
+
+    /* === CTA BUTTON === */
+    .cta-btn {
+      background: linear-gradient(135deg, #a855f7 0%, #7c3aed 50%, #06b6d4 100%);
+      background-size: 200% 200%;
+      animation: btnGrad 3s ease-in-out infinite;
+      transition: all 0.3s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(168,85,247,0.4);
+    }
+    @keyframes btnGrad {
+      0%,100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* === SECTION FADE IN === */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* === FEATURE CARD HOVER === */
+    .feature-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(168,85,247,0.3);
+      box-shadow: 0 20px 60px rgba(168,85,247,0.1);
+    }
+
+    /* === PACK CARD === */
+    .pack-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .pack-card:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    /* === FAQ ACCORDION === */
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; }
+    .faq-answer.open { max-height: 300px; }
+    .faq-chevron { transition: transform 0.3s ease; }
+    .faq-chevron.open { transform: rotate(180deg); }
+
+    /* === NAV BLUR === */
+    .nav-blur {
+      background: rgba(9,9,15,0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* === SOCIAL ICON HOVER === */
+    .social-icon {
+      transition: all 0.3s ease;
+      color: rgba(255,255,255,0.4);
+    }
+    .social-icon:hover {
+      color: #a855f7;
+      transform: translateY(-3px);
+      filter: drop-shadow(0 0 8px rgba(168,85,247,0.5));
+    }
+
+    /* === PARTICLE DOTS === */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.3;
+    }
+    @keyframes drift {
+      0% { transform: translate(0, 0); opacity: 0.3; }
+      50% { opacity: 0.6; }
+      100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .phone-mockup { width: 220px; height: 440px; }
+      .phone-mockup::before { width: 90px; height: 22px; }
+      .phone-screen { padding: 32px 8px 8px; gap: 6px; }
+      .sticker-thumb { width: 56px; height: 56px; font-size: 22px; }
+    }
+  </style>
+</head>
+
+<body class="noise grid-bg">
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav id="navbar" class="nav-blur fixed top-0 left-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" id="nav-logo" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-blue flex items-center justify-center text-white font-bold text-lg font-display shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40 transition-shadow">
+          V
+        </div>
+        <span class="text-xl font-display font-bold text-white">Vibe<span class="gradient-text">Vault</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#features" id="nav-features" class="text-sm text-gray-400 hover:text-white transition-colors font-medium">Features</a>
+        <a href="#packs" id="nav-packs" class="text-sm text-gray-400 hover:text-white transition-colors font-medium">Sticker Packs</a>
+        <a href="#support" id="nav-support" class="text-sm text-gray-400 hover:text-white transition-colors font-medium">Support</a>
+        <a href="https://apps.apple.com/us/app/vibevault-stickers-emoji/id6762049842" id="nav-download-btn" target="_blank" rel="noopener" class="cta-btn text-white text-sm font-semibold px-5 py-2.5 rounded-full">
+          Download
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-white" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-strong mx-4 mb-4 rounded-2xl p-6">
+      <div class="flex flex-col gap-4">
+        <a href="#features" class="text-gray-300 hover:text-white transition-colors font-medium" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Features</a>
+        <a href="#packs" class="text-gray-300 hover:text-white transition-colors font-medium" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Sticker Packs</a>
+        <a href="#support" class="text-gray-300 hover:text-white transition-colors font-medium" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Support</a>
+        <a href="https://apps.apple.com/us/app/vibevault-stickers-emoji/id6762049842" target="_blank" rel="noopener" class="cta-btn text-white text-center text-sm font-semibold px-5 py-2.5 rounded-full">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section id="hero" class="hero-bg relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+    <!-- Floating particles -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="particle w-2 h-2 bg-neon-purple top-[20%] left-[10%]" style="animation: drift 8s linear infinite; --dx:100px; --dy:-150px;"></div>
+      <div class="particle w-1.5 h-1.5 bg-neon-blue top-[60%] left-[85%]" style="animation: drift 10s linear infinite 2s; --dx:-80px; --dy:-120px;"></div>
+      <div class="particle w-1 h-1 bg-neon-pink top-[40%] left-[50%]" style="animation: drift 7s linear infinite 1s; --dx:60px; --dy:-100px;"></div>
+      <div class="particle w-2.5 h-2.5 bg-neon-purple top-[75%] left-[25%]" style="animation: drift 9s linear infinite 3s; --dx:-40px; --dy:-180px;"></div>
+      <div class="particle w-1 h-1 bg-neon-blue top-[30%] left-[70%]" style="animation: drift 11s linear infinite 4s; --dx:90px; --dy:-90px;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+      <!-- Left: Text Content -->
+      <div class="text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-8">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          <span class="text-xs font-medium text-gray-400 uppercase tracking-widest">Now Available on iOS</span>
+        </div>
+
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display font-black leading-[1.05] mb-6">
+          Elevate Your<br/>
+          <span class="gradient-text">Chat Game</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-gray-400 max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed font-light">
+          Premium iMessage sticker packs crafted for the culture. Express yourself with stunning visuals that hit different.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <!-- App Store Button -->
+          <a href="https://apps.apple.com/us/app/vibevault-stickers-emoji/id6762049842" id="hero-appstore-btn" target="_blank" rel="noopener" class="cta-btn inline-flex items-center justify-center gap-3 text-white font-semibold px-8 py-4 rounded-2xl text-lg pulse-glow">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 21.99 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 21.99C7.79 22.03 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.89C10.1 6.87 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+            </svg>
+            <div class="text-left">
+              <div class="text-[10px] uppercase tracking-wider opacity-80 font-normal">Download on the</div>
+              <div class="text-base font-bold -mt-0.5">App Store</div>
+            </div>
+          </a>
+
+          <!-- Secondary -->
+          <a href="#packs" id="hero-explore-btn" class="inline-flex items-center justify-center gap-2 text-gray-300 hover:text-white font-semibold px-8 py-4 rounded-2xl text-lg glass hover:border-purple-500/30 transition-all group">
+            Explore Packs
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex items-center gap-8 mt-12 justify-center lg:justify-start">
+          <div>
+            <div class="text-2xl font-display font-bold gradient-text">100+</div>
+            <div class="text-xs text-gray-500 uppercase tracking-wider mt-0.5">Stickers</div>
+          </div>
+          <div class="w-px h-10 bg-gray-800"></div>
+          <div>
+            <div class="text-2xl font-display font-bold gradient-text">5</div>
+            <div class="text-xs text-gray-500 uppercase tracking-wider mt-0.5">Unique Packs</div>
+          </div>
+          <div class="w-px h-10 bg-gray-800"></div>
+          <div>
+            <div class="text-2xl font-display font-bold gradient-text">4.9★</div>
+            <div class="text-xs text-gray-500 uppercase tracking-wider mt-0.5">Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Phone Mockup -->
+      <div class="flex justify-center lg:justify-end">
+        <div class="float-anim" style="perspective: 1000px;">
+          <div class="phone-mockup">
+            <div class="phone-screen">
+              <!-- Row of sticker placeholders with emoji stand-ins -->
+              <div class="sticker-thumb bg-gradient-to-br from-purple-600/30 to-blue-600/30">🔥</div>
+              <div class="sticker-thumb bg-gradient-to-br from-pink-600/30 to-purple-600/30">💀</div>
+              <div class="sticker-thumb bg-gradient-to-br from-blue-600/30 to-cyan-600/30">✨</div>
+              <div class="sticker-thumb bg-gradient-to-br from-purple-600/30 to-pink-600/30">😭</div>
+              <div class="sticker-thumb bg-gradient-to-br from-cyan-600/30 to-blue-600/30">💅</div>
+              <div class="sticker-thumb bg-gradient-to-br from-pink-600/30 to-red-600/30">🤡</div>
+              <div class="sticker-thumb bg-gradient-to-br from-blue-600/30 to-purple-600/30">👑</div>
+              <div class="sticker-thumb bg-gradient-to-br from-purple-600/30 to-cyan-600/30">⚡</div>
+              <div class="sticker-thumb bg-gradient-to-br from-cyan-600/30 to-purple-600/30">🫠</div>
+              <div class="sticker-thumb bg-gradient-to-br from-pink-600/30 to-blue-600/30">💜</div>
+              <div class="sticker-thumb bg-gradient-to-br from-blue-600/30 to-pink-600/30">🎮</div>
+              <div class="sticker-thumb bg-gradient-to-br from-purple-600/30 to-blue-600/30">🌙</div>
+              <div class="sticker-thumb bg-gradient-to-br from-cyan-600/30 to-pink-600/30">🦋</div>
+              <div class="sticker-thumb bg-gradient-to-br from-pink-600/30 to-purple-600/30">💫</div>
+              <div class="sticker-thumb bg-gradient-to-br from-blue-600/30 to-cyan-600/30">🧿</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-600">
+      <span class="text-xs uppercase tracking-[0.2em]">Scroll</span>
+      <div class="w-5 h-8 rounded-full border border-gray-700 flex items-start justify-center p-1">
+        <div class="w-1 h-2 bg-gray-500 rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES SECTION ============ -->
+  <section id="features" class="relative py-28">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="fade-section text-center mb-20">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-neon-purple mb-4 block">Why VibeVault</span>
+        <h2 class="text-4xl sm:text-5xl font-display font-bold mb-6">
+          Not Your Average <span class="gradient-text">Sticker App</span>
+        </h2>
+        <p class="text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed">
+          Every pack is hand-curated and designed with obsessive attention to detail. This isn't clip art — it's art.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 fade-section">
+        <!-- Feature 1 -->
+        <div id="feature-premium" class="feature-card glass rounded-3xl p-8 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-purple-500/10 to-transparent rounded-bl-full"></div>
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-purple/20 to-neon-blue/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-neon-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-display font-bold text-white mb-3">Premium Quality</h3>
+          <p class="text-gray-400 leading-relaxed">Each sticker is crafted with studio-level precision. Vibrant colors, clean edges, and designs that look stunning on any screen.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div id="feature-curated" class="feature-card glass rounded-3xl p-8 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-cyan-500/10 to-transparent rounded-bl-full"></div>
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-neon-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-display font-bold text-white mb-3">Curated Collections</h3>
+          <p class="text-gray-400 leading-relaxed">From retro-futuristic Y2K vibes to unhinged mood energy — every pack tells a story and matches a vibe.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div id="feature-imessage" class="feature-card glass rounded-3xl p-8 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-pink-500/10 to-transparent rounded-bl-full"></div>
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-pink/20 to-neon-purple/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-neon-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-display font-bold text-white mb-3">iMessage Native</h3>
+          <p class="text-gray-400 leading-relaxed">Seamlessly integrated into your iMessage keyboard. Just tap and send — no copy-paste, no hassle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STICKER PACKS SECTION ============ -->
+  <section id="packs" class="relative py-28">
+    <!-- Decorative glow -->
+    <div class="absolute top-1/2 left-0 w-[500px] h-[500px] bg-gradient-to-r from-purple-500/5 to-transparent rounded-full -translate-y-1/2 pointer-events-none"></div>
+    <div class="absolute top-1/3 right-0 w-[400px] h-[400px] bg-gradient-to-l from-cyan-500/5 to-transparent rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="fade-section text-center mb-20">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-neon-blue mb-4 block">The Collection</span>
+        <h2 class="text-4xl sm:text-5xl font-display font-bold mb-6">
+          Sticker Packs That <span class="gradient-text">Hit Different</span>
+        </h2>
+        <p class="text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed">
+          Handpicked collections designed by artists who actually understand internet culture.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 fade-section">
+
+        <!-- Pack 1: Cyber Y2K -->
+        <div id="pack-cyber-y2k" class="pack-card glass-strong rounded-3xl overflow-hidden group">
+          <div class="relative h-56 bg-gradient-to-br from-purple-900/40 via-blue-900/30 to-cyan-900/40 flex items-center justify-center overflow-hidden">
+            <!-- Decorative grid lines -->
+            <div class="absolute inset-0" style="background-image: linear-gradient(rgba(168,85,247,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.07) 1px, transparent 1px); background-size: 30px 30px;"></div>
+            <!-- Placeholder sticker previews -->
+            <div class="relative z-10 flex gap-4 items-end">
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500/30 to-blue-500/30 glass flex items-center justify-center text-3xl transform -rotate-6 group-hover:rotate-0 transition-transform">💿</div>
+              <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-cyan-500/30 to-purple-500/30 glass flex items-center justify-center text-4xl transform rotate-3 group-hover:rotate-0 transition-transform">🌐</div>
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500/30 to-pink-500/30 glass flex items-center justify-center text-3xl transform rotate-6 group-hover:rotate-0 transition-transform">⚡</div>
+            </div>
+            <!-- Pack badge -->
+            <div class="absolute top-4 right-4 glass rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-neon-blue">
+              45 Stickers
+            </div>
+          </div>
+          <div class="p-8">
+            <div class="flex items-center gap-3 mb-3">
+              <h3 class="text-2xl font-display font-bold text-white">Cyber Y2K</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-purple-500/10 text-neon-purple font-semibold border border-purple-500/20">POPULAR</span>
+            </div>
+            <p class="text-gray-400 leading-relaxed mb-6">
+              Retro-futuristic nostalgia meets modern expression. Chrome textures, holographic gradients, and glossy 3D elements that teleport your chats to the year 2000. Featuring text stickers, futuristic icons, and cyber-inspired character scenes.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs px-3 py-1 rounded-full glass text-gray-300">Chrome</span>
+              <span class="text-xs px-3 py-1 rounded-full glass text-gray-300">Holographic</span>
+              <span class="text-xs px-3 py-1 rounded-full glass text-gray-300">Retro</span>
+              <span class="text-xs px-3 py-1 rounded-full glass text-gray-300">Glossy 3D</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pack 2: Unhinged Moods -->
+        <div id="pack-unhinged-moods" class="pack-card glass-strong rounded-3xl overflow-hidden group">
+          <div class="relative h-56 bg-gradient-to-br from-pink-900/40 via-purple-900/30 to-red-900/40 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0" style="background-image: linear-gradient(rgba(236,72,153,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(236,72,153,0.07) 1px, transparent 1px); background-size: 30px 30px;"></div>
+            <div class="relative z-10 flex gap-4 items-end">
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-pink-500/30 to-red-500/30 glass flex items-center justify-center text-3xl transform rotate-6 group-hover:rotate-0 transition-transform">🤪</div>
+              <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-purple-500/30 to-pink-500/30 glass flex items-center justify-center text-4xl transform -rotate-3 group-hover:rotate-0 transition-transform">💀</div>
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-red-500/30 to-purple-500/30 glass flex items-center justify-center text-3xl transform -rotate-6 group-hover:rotate-0 transition-transform">🫠</div>
+            </div>
+            <div class="absolute top-4 right-4 glass rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-neon-pink">
+              45 Stickers
+            </div>
+          </div>
+          <div class="p-8">
+            <div class="flex items-center gap-3 mb-3">
+              <h3 class="text-2xl font-display font-bold text-white">Unhinged Moods</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-pink-500/10 text-neon-pink font-semibold border border-pink-500/20">NEW</span>
+            </div>
+            <p class="text-gray-400 leading-relaxed mb-6">
+              For when words aren't enough and emojis are too polite. Cozy-chaotic doodle-style stickers that capture every unhinged mood — from "I'm fine" to full existential crisis. Hand-drawn characters and icons with maximum personality.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs px-3 py-1 rounded-full glass text-gray-300">Doodle</span>
+              <span class="text-xs px-3 py-1 rounded-full glass text-gray-300">Hand-drawn</span>
+              <span class="text-xs px-3 py-1 rounded-full glass text-gray-300">Chaotic</span>
+              <span class="text-xs px-3 py-1 rounded-full glass text-gray-300">Moody</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- More packs teaser -->
+      <div class="fade-section mt-12 text-center">
+        <div class="glass-strong inline-flex items-center gap-4 rounded-2xl px-8 py-5">
+          <div class="flex -space-x-2">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/30 to-orange-500/30 flex items-center justify-center text-lg border-2 border-vault-900">🎨</div>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500/30 to-emerald-500/30 flex items-center justify-center text-lg border-2 border-vault-900">🧠</div>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500/30 to-pink-500/30 flex items-center justify-center text-lg border-2 border-vault-900">🔥</div>
+          </div>
+          <div class="text-left">
+            <p class="text-white font-display font-semibold">More packs dropping soon</p>
+            <p class="text-gray-500 text-sm">Including Soft Luxe, Brainrot Legends, and more</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUPPORT SECTION ============ -->
+  <section id="support" class="relative py-28">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-purple-500/20 to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="fade-section text-center mb-20">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-neon-purple mb-4 block">Support</span>
+        <h2 class="text-4xl sm:text-5xl font-display font-bold mb-6">
+          We've Got <span class="gradient-text">Your Back</span>
+        </h2>
+        <p class="text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed">
+          Got a question, issue, or just want to say hi? We're here to help.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 fade-section">
+
+        <!-- Contact Form -->
+        <div class="glass-strong rounded-3xl p-8 sm:p-10">
+          <h3 class="text-2xl font-display font-bold text-white mb-2">Get In Touch</h3>
+          <p class="text-gray-400 mb-8">We usually respond within 24 hours.</p>
+
+          <form id="contact-form" class="space-y-5" onsubmit="handleSubmit(event)">
+            <!-- Messages are sent to: O.hajarapp@gmail.com -->
+            <div>
+              <label for="contact-name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+              <input type="text" id="contact-name" name="name" required
+                class="w-full bg-vault-800/50 border border-white/5 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all"
+                placeholder="Your name" />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+              <input type="email" id="contact-email" name="email" required
+                class="w-full bg-vault-800/50 border border-white/5 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all"
+                placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="contact-subject" class="block text-sm font-medium text-gray-300 mb-2">Subject</label>
+              <select id="contact-subject" name="subject"
+                class="w-full bg-vault-800/50 border border-white/5 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all appearance-none cursor-pointer">
+                <option value="general" class="bg-vault-900">General Question</option>
+                <option value="bug" class="bg-vault-900">Bug Report</option>
+                <option value="feature" class="bg-vault-900">Feature Request</option>
+                <option value="billing" class="bg-vault-900">Billing Issue</option>
+              </select>
+            </div>
+            <div>
+              <label for="contact-message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+              <textarea id="contact-message" name="message" rows="4" required
+                class="w-full bg-vault-800/50 border border-white/5 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/20 transition-all resize-none"
+                placeholder="Tell us what's on your mind..."></textarea>
+            </div>
+            <button type="submit" id="contact-submit-btn" class="cta-btn w-full text-white font-semibold py-3.5 rounded-xl text-base">
+              Send Message
+            </button>
+          </form>
+          <div id="form-success" class="hidden mt-6 glass rounded-xl p-4 text-center">
+            <span class="text-green-400 font-medium">✓ Message sent! We'll get back to you soon.</span>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div>
+          <h3 class="text-2xl font-display font-bold text-white mb-2">FAQ</h3>
+          <p class="text-gray-400 mb-8">Quick answers to common questions.</p>
+
+          <div class="space-y-3" id="faq-container">
+            <!-- FAQ 1 -->
+            <div class="faq-item glass rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left group" id="faq-btn-1">
+                <span class="font-medium text-white group-hover:text-neon-purple transition-colors">How do I install sticker packs?</span>
+                <svg class="faq-chevron w-5 h-5 text-gray-500 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-answer px-6 text-gray-400 leading-relaxed">
+                <p class="pb-4">Download VibeVault from the App Store. Once installed, open iMessage, tap the App drawer (the "A" icon), and select VibeVault. All your purchased sticker packs will be available right in your keyboard!</p>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item glass rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left group" id="faq-btn-2">
+                <span class="font-medium text-white group-hover:text-neon-purple transition-colors">Are sticker packs a one-time purchase?</span>
+                <svg class="faq-chevron w-5 h-5 text-gray-500 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-answer px-6 text-gray-400 leading-relaxed">
+                <p class="pb-4">Yes! Each sticker pack is a one-time purchase. No subscriptions, no hidden fees. Buy once, vibe forever.</p>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item glass rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left group" id="faq-btn-3">
+                <span class="font-medium text-white group-hover:text-neon-purple transition-colors">Can I use stickers on iPad too?</span>
+                <svg class="faq-chevron w-5 h-5 text-gray-500 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-answer px-6 text-gray-400 leading-relaxed">
+                <p class="pb-4">Absolutely! VibeVault works on any iOS device that supports iMessage — iPhone, iPad, and even Mac with Apple Silicon. Your purchase syncs across all your devices.</p>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item glass rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left group" id="faq-btn-4">
+                <span class="font-medium text-white group-hover:text-neon-purple transition-colors">How can I request new sticker packs?</span>
+                <svg class="faq-chevron w-5 h-5 text-gray-500 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-answer px-6 text-gray-400 leading-relaxed">
+                <p class="pb-4">We love hearing from our community! Use the contact form or hit us up on social media with your ideas. The most requested themes get prioritized for our next drops.</p>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item glass rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left group" id="faq-btn-5">
+                <span class="font-medium text-white group-hover:text-neon-purple transition-colors">How do I get a refund?</span>
+                <svg class="faq-chevron w-5 h-5 text-gray-500 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-answer px-6 text-gray-400 leading-relaxed">
+                <p class="pb-4">All purchases are processed through the App Store. For refunds, please visit <a href="https://reportaproblem.apple.com" class="text-neon-purple hover:underline" target="_blank" rel="noopener">reportaproblem.apple.com</a> or contact us and we'll help guide you through the process.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BANNER ============ -->
+  <section id="cta-banner" class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-purple-900/20 via-vault-900 to-cyan-900/20"></div>
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-purple-500/20 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center fade-section">
+      <h2 class="text-4xl sm:text-5xl font-display font-bold mb-6">
+        Ready to <span class="gradient-text">Level Up</span>?
+      </h2>
+      <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+        Join thousands of users who are already expressing themselves with VibeVault. Download now and unlock your vibe.
+      </p>
+      <a href="https://apps.apple.com/us/app/vibevault-stickers-emoji/id6762049842" id="cta-download-btn" target="_blank" rel="noopener" class="cta-btn inline-flex items-center gap-3 text-white font-semibold px-10 py-4 rounded-2xl text-lg pulse-glow">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 21.99 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 21.99C7.79 22.03 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.89C10.1 6.87 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+        </svg>
+        <span>Download on the App Store</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="footer" class="relative pt-16 pb-8">
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-12 mb-16">
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <a href="#" class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-blue flex items-center justify-center text-white font-bold text-lg font-display shadow-lg shadow-purple-500/20">
+              V
+            </div>
+            <span class="text-xl font-display font-bold text-white">Vibe<span class="gradient-text">Vault</span></span>
+          </a>
+          <p class="text-gray-500 leading-relaxed max-w-sm mb-6">
+            Premium iMessage sticker packs for the culture. Designed with love, delivered with vibes.
+          </p>
+          <!-- Social Icons -->
+          <div class="flex items-center gap-4">
+            <!-- Instagram -->
+            <a href="#" id="social-instagram" class="social-icon" aria-label="Follow us on Instagram" title="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </a>
+            <!-- Twitter / X -->
+            <a href="#" id="social-twitter" class="social-icon" aria-label="Follow us on X" title="X (Twitter)">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <!-- TikTok -->
+            <a href="#" id="social-tiktok" class="social-icon" aria-label="Follow us on TikTok" title="TikTok">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-sm font-display font-bold text-white uppercase tracking-wider mb-5">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#features" class="text-gray-500 hover:text-white transition-colors text-sm">Features</a></li>
+            <li><a href="#packs" class="text-gray-500 hover:text-white transition-colors text-sm">Sticker Packs</a></li>
+            <li><a href="#support" class="text-gray-500 hover:text-white transition-colors text-sm">Support</a></li>
+            <li><a href="https://apps.apple.com/us/app/vibevault-stickers-emoji/id6762049842" target="_blank" rel="noopener" class="text-gray-500 hover:text-white transition-colors text-sm">Download</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="text-sm font-display font-bold text-white uppercase tracking-wider mb-5">Legal</h4>
+          <ul class="space-y-3">
+            <li><a href="privacy.html" id="footer-privacy-link" class="text-gray-500 hover:text-white transition-colors text-sm">Privacy Policy</a></li>
+            <li><a href="#" class="text-gray-500 hover:text-white transition-colors text-sm">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-gray-600 text-sm">&copy; 2026 VibeVault Studio. All rights reserved.</p>
+        <p class="text-gray-700 text-xs">Made with 💜 for the culture</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script>
+    // === INTERSECTION OBSERVER FOR FADE-IN ===
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-section').forEach(el => observer.observe(el));
+
+    // === FAQ TOGGLE ===
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const chevron = btn.querySelector('.faq-chevron');
+      const isOpen = answer.classList.contains('open');
+
+      // Close all others
+      document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-chevron').forEach(c => c.classList.remove('open'));
+
+      if (!isOpen) {
+        answer.classList.add('open');
+        chevron.classList.add('open');
+      }
+    }
+
+    // === FORM HANDLER — sends to O.hajarapp@gmail.com ===
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name    = document.getElementById('contact-name').value;
+      const email   = document.getElementById('contact-email').value;
+      const subject = document.getElementById('contact-subject').value;
+      const message = document.getElementById('contact-message').value;
+
+      const subjectLine = encodeURIComponent('[VibeVault Support] ' + subject + ' — from ' + name);
+      const body = encodeURIComponent(
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Subject: ' + subject + '\n\n' +
+        'Message:\n' + message
+      );
+
+      window.location.href = 'mailto:O.hajarapp@gmail.com?subject=' + subjectLine + '&body=' + body;
+
+      // Show success state after brief delay
+      setTimeout(() => {
+        const form = document.getElementById('contact-form');
+        const success = document.getElementById('form-success');
+        form.style.display = 'none';
+        success.classList.remove('hidden');
+      }, 500);
+    }
+
+    // === NAVBAR SCROLL EFFECT ===
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      const scrollY = window.scrollY;
+
+      if (scrollY > 100) {
+        navbar.style.borderBottomColor = 'rgba(168,85,247,0.1)';
+      } else {
+        navbar.style.borderBottomColor = 'rgba(255,255,255,0.04)';
+      }
+
+      lastScroll = scrollY;
+    });
+
+    // === SMOOTH SCROLL (POLYFILL FOR OLDER BROWSERS) ===
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
